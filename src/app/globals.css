@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #fdf7ec;
+  --color-silk: #f6e8d2;
+  --color-zari: #85540f;
+  --color-rice: #3a0a16;
+  --color-muted: #6f3f3f;
+  --color-maroon: #4a0d1c;
+  --color-gold: #d9a94a;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
+  --font-price: var(--font-rupee), Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { background: var(--color-night); color: var(--color-rice); font-size: 0.975rem; font-weight: 500; line-height: 1.65; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+  h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.25; }
+  p { text-wrap: pretty; }
+  a[href], button, summary { cursor: pointer; }
+  .font-price { font-weight: 600; }
+  a { text-decoration: none; transition: color 0.15s; }
+  :focus-visible { outline: 3px solid var(--color-zari); outline-offset: 3px; }
+}
+
+/* A banner marked data-hero runs up behind the header, which is see-through until the page
+   scrolls or the phone menu opens. A page Next keeps hidden for the back button does not count. */
+:root { --header-h: 3.5rem; }
+@media (width >= 40rem) { :root { --header-h: 3.75rem; } }
+.under-header { margin-top: calc(-1px - var(--header-h)); padding-top: calc(1px + var(--header-h)); }
+.site-header { transition: background-color 0.2s, border-color 0.2s; }
+body:has(main > [data-hero]:not([style*="display: none"])) .site-header:not([data-scrolled], :has([aria-expanded="true"])) { background-color: transparent; border-color: transparent; }
+
+@utility wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+@utility title { font-size: clamp(1.65rem, 3vw, 2.4rem); }
+
+@layer components {
+  /* Brighter section, to separate neighbours */
+  .sandal { background: #fffefb; }
+  .btn { gap: 0.5rem; display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0.4rem 1.1rem; font-size: 0.875rem; font-weight: 600; line-height: 1.2; border-radius: 0.4rem; text-align: center; }
+  .btn-gold { background: var(--color-maroon); color: var(--color-night); }
+  .btn-gold:hover { background: #6b1429; }
+  .btn-line { border: 2px solid color-mix(in srgb, var(--color-rice) 55%, transparent); }
+  .btn-line:hover { border-color: var(--color-rice); }
+  .link { color: var(--color-zari); font-weight: 700; }
+  .link:hover { color: var(--color-rice); }
+  /* Woven gold border, like the edge of a silk saree */
+  .zari { height: 14px; background:
+      linear-gradient(var(--color-gold) 0 0) top/100% 2px no-repeat,
+      linear-gradient(var(--color-gold) 0 0) bottom/100% 2px no-repeat,
+      conic-gradient(from 135deg at 50% 0, var(--color-gold) 90deg, transparent 0) center/14px 8px repeat-x; }
+}
+
+.sequin { position: absolute; border-radius: 50%; opacity: 0.85; background: radial-gradient(circle, rgb(122 80 12) 12%, transparent 16%), linear-gradient(135deg, #fbeab0, var(--color-gold) 48%, #9a6b18); animation: tumble linear infinite; }
+@utility btn-small { min-height: 2rem; padding: 0.25rem 0.8rem; font-size: 0.75rem; }
+@keyframes tumble {
+  0% { transform: perspective(240px) translate3d(0, 0, 0) rotateX(0) rotateY(0); }
+  50% { transform: perspective(240px) translate3d(8px, -22px, 45px) rotateX(180deg) rotateY(160deg); }
+  100% { transform: perspective(240px) translate3d(0, 0, 0) rotateX(360deg) rotateY(360deg); }
+}
+
+/* The added-to-basket card rises, then the pieces fan out of it */
+.dock { animation: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; }
+@keyframes rise { from { opacity: 0; transform: perspective(600px) translateY(3rem) rotateX(-35deg); } }
+.fan { animation: fan 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards; }
+@keyframes fan { from { rotate: 0deg; translate: 0 1.5rem; opacity: 0; } }
+
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(27rem, 100vw); max-width: none; }
+dialog.drawer-wide { width: min(36rem, 100vw); }
+dialog.drawer::backdrop { background: rgb(42 7 16 / 0.45); }
+dialog.drawer[open] { animation: slide 0.22s ease-out; }
+@keyframes slide { from { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .sequin, .dock, .fan, dialog.drawer[open] { animation: none; }
+}
